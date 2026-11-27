@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { COMPANY } from "@/data/guincho-tuca";
+import { COMPANY } from "@/data/guinchos-muller";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { cn } from "@/lib/utils";
 
@@ -31,9 +31,7 @@ export function FloatingContactBar() {
       aria-hidden={!visible}
       className={cn(
         "fixed inset-x-0 bottom-0 z-40 border-t border-primary/30 bg-surface-black/95 px-3 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] backdrop-blur-sm transition-all duration-300 md:hidden",
-        visible
-          ? "translate-y-0 opacity-100"
-          : "pointer-events-none translate-y-full opacity-0",
+        visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-full opacity-0",
       )}
     >
       <div className="mx-auto max-w-md">

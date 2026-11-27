@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { COMPANY, NAV_ITEMS } from "@/data/guincho-tuca";
-import { GuinchoTucaLogo } from "@/components/GuinchoTucaLogo";
+import { COMPANY, NAV_ITEMS } from "@/data/guinchos-muller";
+import { GuinchosMullerLogo } from "@/components/GuinchosMullerLogo";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { cn } from "@/lib/utils";
 
@@ -28,10 +28,10 @@ export function Header() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <a
           href="#inicio"
-          aria-label="Guincho Tuca - Ir para o início"
+          aria-label="Guinchos Müller - Ir para o início"
           className="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
         >
-          <GuinchoTucaLogo size="sm" />
+          <GuinchosMullerLogo size="sm" />
         </a>
 
         <nav aria-label="Navegação principal" className="hidden items-center gap-7 md:flex">
@@ -73,7 +73,9 @@ export function Header() {
         id="mobile-nav"
         className={cn(
           "grid overflow-hidden bg-surface-black transition-[grid-template-rows,opacity] duration-300 ease-out md:hidden",
-          menuOpen ? "grid-rows-[1fr] border-t border-primary/20 opacity-100" : "grid-rows-[0fr] opacity-0",
+          menuOpen
+            ? "grid-rows-[1fr] border-t border-primary/20 opacity-100"
+            : "grid-rows-[0fr] opacity-0",
         )}
       >
         <nav aria-label="Menu móvel" className="min-h-0 overflow-hidden px-4">

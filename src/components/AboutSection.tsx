@@ -1,73 +1,75 @@
-import { Star } from "lucide-react";
-import { COMPANY } from "@/data/guincho-tuca";
+import { ArrowUpRight, MapPin, Star } from "lucide-react";
+import { COMPANY } from "@/data/guinchos-muller";
 import { Reveal } from "@/components/Reveal";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 
 export function AboutSection() {
   return (
     <section id="sobre" className="bg-background py-16 sm:py-20 lg:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <Reveal className="text-center">
-          <h2 className="text-2xl font-extrabold tracking-tight text-foreground uppercase sm:text-3xl lg:text-4xl">
-            SOBRE O GUINCHO TUCA
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:items-center lg:gap-16 lg:px-12">
+        <Reveal className="lg:col-span-7">
+          <p className="eyebrow">Guinchos Müller, Blumenau</p>
+          <h2 className="mt-3 max-w-2xl text-3xl leading-tight font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+            Cuidado com o seu veículo, do primeiro contato ao transporte.
           </h2>
-          <div className="mx-auto mt-3.5 h-1 w-14 bg-primary" aria-hidden="true" />
+          <div className="mt-6 max-w-2xl space-y-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
+            <p>
+              A Guinchos Müller é uma empresa de transporte em Blumenau - SC, com serviço de guincho
+              e transporte de veículos.
+            </p>
+            <p>
+              Cada solicitação começa com uma conversa. Informe o veículo, onde ele está e o
+              destino. A equipe ajuda a confirmar os detalhes e a disponibilidade para o
+              atendimento.
+            </p>
+          </div>
+          <a
+            href={COMPANY.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-brand mt-7 rounded-sm px-6 py-3 text-sm uppercase"
+          >
+            <WhatsAppIcon className="h-5 w-5" />
+            Falar com a Müller
+          </a>
         </Reveal>
 
-        <div className="mx-auto mt-10 max-w-3xl">
-          <Reveal className="space-y-4 text-center text-sm leading-relaxed text-muted-foreground sm:text-base">
-            <p className="font-medium text-foreground">
-              Quando o carro para, a gente sabe que você precisa de ajuda sem complicação. O Guincho
-              Tuca trabalha com reboque de carros e atende 24 horas em Itajaí.
-            </p>
-            <p>
-              Pelo telefone ou WhatsApp, você fala direto com o Tuca. Conte onde está, o que
-              aconteceu e para onde o veículo precisa ir para consultar o atendimento.
-            </p>
-            <p>
-              Quem já chamou destaca a rapidez, a educação no atendimento e o preço justo. É assim
-              que o Tuca quer ajudar: com atenção e respeito, em qualquer hora do dia.
-            </p>
-            <p>
-              Todo mundo é bem-vindo: o Guincho Tuca acolhe a comunidade LGBTQ+ e busca oferecer um
-              atendimento seguro e respeitoso para todas as pessoas.
-            </p>
-          </Reveal>
-          <Reveal delayMs={100} className="mt-7 text-center">
-            <a
-              href={COMPANY.whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-brand px-7 py-3 text-sm uppercase"
-            >
-              <WhatsAppIcon className="h-5 w-5" />
-              FALAR COM O TUCA
-            </a>
-          </Reveal>
-        </div>
-
-        {/* Section 5: Trust Indicators (split yellow / dark charcoal block matching reference) */}
-        <Reveal delayMs={150} className="mt-14">
-          <div className="grid grid-cols-1 overflow-hidden rounded-lg shadow-md sm:grid-cols-2">
-            <div className="flex flex-col items-center justify-center bg-primary px-6 py-9 text-center text-primary-foreground sm:py-10">
-              <span className="text-4xl font-extrabold tracking-tight sm:text-5xl">24 HORAS</span>
-              <span className="mt-2 text-xs font-semibold tracking-wider uppercase sm:text-sm">
-                Atendimento 24 horas • Todos os dias
-              </span>
-            </div>
-
-            <div className="flex flex-col items-center justify-center bg-surface-charcoal px-6 py-9 text-center text-secondary-foreground sm:py-10">
-              <div className="mb-2 flex items-center gap-1" aria-hidden="true">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} className="h-4 w-4 fill-primary text-primary" />
-                ))}
+        <Reveal delayMs={100} className="lg:col-span-5">
+          <div className="about-panel relative overflow-hidden bg-secondary p-7 text-white sm:p-9">
+            <div
+              className="absolute top-0 right-0 h-28 w-28 translate-x-8 -translate-y-8 rotate-45 border border-white/10"
+              aria-hidden="true"
+            />
+            <div className="relative">
+              <div className="flex items-center gap-2 text-primary">
+                <Star className="h-4 w-4 fill-current" aria-hidden="true" />
+                <span className="text-xs font-bold tracking-[0.16em] uppercase">
+                  Avaliação no Google
+                </span>
               </div>
-              <span className="text-4xl font-extrabold tracking-tight sm:text-5xl">
-                {COMPANY.rating} ESTRELAS
-              </span>
-              <span className="mt-2 text-xs font-medium text-secondary-foreground/85 sm:text-sm">
-                Nota no Google • {COMPANY.reviewCount} avaliações
-              </span>
+              <p className="mt-4 text-5xl font-extrabold tracking-tight">
+                {COMPANY.rating}
+                <span className="ml-2 text-xl text-white/55">/ 5</span>
+              </p>
+              <p className="mt-2 text-sm text-white/65">
+                Com base em {COMPANY.reviewCount} avaliações
+              </p>
+              <div className="my-7 h-px bg-white/15" />
+              <div className="flex items-start gap-3">
+                <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+                <div>
+                  <p className="text-sm font-bold">Estamos em Blumenau</p>
+                  <p className="mt-1 text-sm leading-relaxed text-white/65">{COMPANY.address}</p>
+                </div>
+              </div>
+              <a
+                href={COMPANY.googleMapsDirectionsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-7 inline-flex items-center gap-2 text-xs font-bold tracking-wide text-primary uppercase hover:text-white"
+              >
+                Abrir no Google Maps <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
             </div>
           </div>
         </Reveal>

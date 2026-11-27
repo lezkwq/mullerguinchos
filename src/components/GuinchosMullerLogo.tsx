@@ -1,14 +1,13 @@
 import { Truck } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-interface GuinchoTucaLogoProps {
+interface GuinchosMullerLogoProps {
   size?: "sm" | "lg";
   className?: string;
 }
 
-export function GuinchoTucaLogo({ size = "sm", className }: GuinchoTucaLogoProps) {
+export function GuinchosMullerLogo({ size = "sm", className }: GuinchosMullerLogoProps) {
   const isLarge = size === "lg";
-
   return (
     <div className={cn("inline-flex items-center gap-2.5 select-none", className)}>
       <span
@@ -19,25 +18,24 @@ export function GuinchoTucaLogo({ size = "sm", className }: GuinchoTucaLogoProps
       >
         <Truck className={isLarge ? "h-6 w-6" : "h-5 w-5"} aria-hidden="true" />
       </span>
-
-      <div className="flex flex-col leading-none">
+      <span className="flex flex-col leading-none">
         <span
           className={cn(
             "font-extrabold tracking-tight text-secondary-foreground",
             isLarge ? "text-xl" : "text-base",
           )}
         >
-          GUINCHO
+          GUINCHOS
         </span>
         <span
           className={cn(
-            "font-bold tracking-[0.22em] text-primary",
-            isLarge ? "mt-0.5 text-xs" : "mt-0.5 text-[10px]",
+            "mt-0.5 font-bold tracking-[0.18em] text-primary",
+            isLarge ? "text-xs" : "text-[10px]",
           )}
         >
-          TUCA
+          MÜLLER
         </span>
-      </div>
+      </span>
     </div>
   );
 }

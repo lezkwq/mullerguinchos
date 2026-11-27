@@ -75,27 +75,24 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Guincho Tuca | Reboque 24 Horas em Itajaí SC" },
+      { title: "Guinchos Müller | Guincho e Transporte de Veículos em Blumenau" },
       {
         name: "description",
         content:
-          "Precisa de reboque em Itajaí? O Guincho Tuca atende 24 horas. Ligue ou chame no WhatsApp (47) 98473-4267.",
+          "Guinchos Müller em Blumenau - SC. Serviço de guincho e transporte de veículos. Consulte o atendimento pelo WhatsApp.",
       },
-      { name: "author", content: "Guincho Tuca" },
+      { name: "author", content: "Guinchos Müller" },
       {
         property: "og:title",
-        content: "Guincho Tuca | Reboque 24 Horas em Itajaí SC",
+        content: "Guinchos Müller | Blumenau - SC",
       },
       {
         property: "og:description",
         content:
-          "Reboque de carros em Itajaí, com atendimento 24 horas todos os dias.",
+          "Serviço de guincho e transporte de veículos em Blumenau. Consulte o atendimento com a Müller.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

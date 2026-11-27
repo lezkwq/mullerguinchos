@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
-import { FAQ_ITEMS } from "@/data/guincho-tuca";
+import { FAQ_ITEMS } from "@/data/guinchos-muller";
 import { Reveal } from "@/components/Reveal";
 import { cn } from "@/lib/utils";
 

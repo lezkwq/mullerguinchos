@@ -1,72 +1,51 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Header } from "@/components/Header";
 import { HeroSection } from "@/components/HeroSection";
-import { AboutSection } from "@/components/AboutSection";
 import { ServicesSection } from "@/components/ServicesSection";
+import { AboutSection } from "@/components/AboutSection";
 import { CtaBannerSection } from "@/components/CtaBannerSection";
 import { ReviewsSection } from "@/components/ReviewsSection";
 import { FaqSection } from "@/components/FaqSection";
 import { Footer } from "@/components/Footer";
 import { FloatingContactBar } from "@/components/FloatingContactBar";
-import { COMPANY } from "@/data/guincho-tuca";
+import { COMPANY } from "@/data/guinchos-muller";
+import heroImage from "@/assets/muller-hero-desktop.jpg";
 
 const LOCAL_BUSINESS_SCHEMA = {
   "@context": "https://schema.org",
-  "@type": "AutomotiveBusiness",
+  "@type": "LocalBusiness",
   name: COMPANY.name,
-  description:
-    "Guincho e reboque de carros em Itajaí, com atendimento 24 horas todos os dias.",
-  telephone: "+55-47-98473-4267",
-  areaServed: COMPANY.region,
+  description: "Serviço de guincho e transporte de veículos em Blumenau - SC.",
+  telephone: "+55-47-99648-2648",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Rua Victor Zaguini, 453 - Dom Bosco",
-    addressLocality: "Itajaí",
+    streetAddress: "R. Johann Ohf, 3100 - Velha Central",
+    addressLocality: "Blumenau",
     addressRegion: "SC",
-    postalCode: "88307-080",
+    postalCode: "89046-116",
     addressCountry: "BR",
-  },
-  openingHoursSpecification: {
-    "@type": "OpeningHoursSpecification",
-    dayOfWeek: [
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday",
-      "Saturday",
-      "Sunday",
-    ],
-    opens: "00:00",
-    closes: "23:59",
-  },
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: "5.0",
-    reviewCount: "5",
   },
 };
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Guincho Tuca | Reboque 24 Horas em Itajaí SC" },
+      { title: "Guinchos Müller | Guincho e Transporte de Veículos em Blumenau" },
       {
         name: "description",
         content:
-          "Precisa de reboque em Itajaí? O Guincho Tuca atende 24 horas. Ligue ou chame no WhatsApp (47) 98473-4267.",
+          "Guinchos Müller em Blumenau - SC. Serviço de guincho e transporte de veículos. Entre em contato pelo WhatsApp e consulte o atendimento.",
       },
-      {
-        property: "og:title",
-        content: "Guincho Tuca | Reboque 24 Horas em Itajaí SC",
-      },
+      { property: "og:title", content: "Guinchos Müller | Blumenau - SC" },
       {
         property: "og:description",
         content:
-          "Reboque de carros em Itajaí, com atendimento 24 horas todos os dias.",
+          "Serviço de guincho e transporte de veículos em Blumenau. Consulte o atendimento com a Müller.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: heroImage },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: heroImage },
     ],
   }),
   component: Index,
@@ -82,8 +61,8 @@ function Index() {
       <Header />
       <main>
         <HeroSection />
-        <AboutSection />
         <ServicesSection />
+        <AboutSection />
         <CtaBannerSection />
         <ReviewsSection />
         <FaqSection />

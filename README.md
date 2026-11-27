@@ -1,24 +1,20 @@
-# Guincho Tuca
+# Guinchos Müller
 
-Site institucional do Guincho Tuca, com informações de reboque de carros e atendimento 24 horas em Itajaí - SC.
+Site institucional da Guinchos Müller, com informações sobre serviço de guincho e transporte de veículos em Blumenau - SC.
 
-This project was built with [Lovable](https://lovable.dev).
+## Desenvolvimento local
 
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/f06ee866-0fbe-4465-8709-5c0d001814d4).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Requer Node.js e npm.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+npm install
 npm run dev
+```
+
+## Verificações
+
+```sh
+npm run lint
+npm test
+npm run build
 ```

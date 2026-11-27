@@ -1,73 +1,72 @@
-import { MapPin, MessageCircle, Route } from "lucide-react";
-import { COMPANY } from "@/data/guincho-tuca";
+import { ArrowUpRight, CarFront, MapPin, Truck } from "lucide-react";
+import { COMPANY, SERVICES } from "@/data/guinchos-muller";
 import { Reveal } from "@/components/Reveal";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 
-const HOW_TO_REQUEST = [
-  {
-    title: "Chame no WhatsApp",
-    description: "Você fala direto com o Tuca, a qualquer hora do dia.",
-    icon: MessageCircle,
-  },
-  {
-    title: "Envie sua localização",
-    description: "Conte onde o carro está e para onde precisa ser levado.",
-    icon: MapPin,
-  },
-  {
-    title: "Combine o atendimento",
-    description: "O Tuca confirma as informações e orienta os próximos passos.",
-    icon: Route,
-  },
-];
+const SERVICE_ICONS = { truck: Truck, carFront: CarFront, mapPin: MapPin } as const;
 
 export function ServicesSection() {
   return (
-    <section id="como-pedir" className="border-t border-border bg-surface-light py-16 sm:py-20 lg:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <Reveal className="text-center">
-          <p className="text-xs font-bold tracking-[0.18em] text-primary-hover uppercase">
-            REBOQUE DE CARROS 24 HORAS EM ITAJAÍ
-          </p>
-          <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl lg:text-4xl">
-            PRECISA DE AJUDA? É SÓ CHAMAR.
-          </h2>
-          <div className="mx-auto mt-3.5 h-1 w-14 bg-primary" aria-hidden="true" />
-          <p className="mx-auto mt-4 max-w-2xl text-sm text-muted-foreground sm:text-base">
-            Mande uma mensagem com os detalhes do reboque e receba orientação direto do Tuca.
+    <section id="servicos" className="services-section bg-surface-light py-16 sm:py-20 lg:py-24">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+        <Reveal className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+          <div>
+            <p className="eyebrow">Como a Müller pode ajudar</p>
+            <h2 className="mt-3 max-w-2xl text-3xl leading-tight font-extrabold tracking-tight text-foreground sm:text-4xl">
+              Transporte seguro começa com uma boa conversa.
+            </h2>
+          </div>
+          <p className="max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">
+            Conte o que você precisa. A equipe confirma os detalhes e a disponibilidade com você.
           </p>
         </Reveal>
 
-        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
-          {HOW_TO_REQUEST.map((step, index) => {
-            const Icon = step.icon;
+        <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
+          {SERVICES.map((service, index) => {
+            const Icon = SERVICE_ICONS[service.icon];
             return (
-              <Reveal key={step.title} delayMs={index * 80}>
-                <article className="h-full rounded-lg border border-border bg-card p-6 shadow-sm">
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-md bg-primary text-primary-foreground">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <h3 className="mt-4 text-base font-bold text-foreground">{step.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    {step.description}
+              <Reveal key={service.id} delayMs={index * 80}>
+                <article className="service-card group h-full border border-border bg-card p-6 sm:p-7">
+                  <div className="flex items-center justify-between">
+                    <span className="inline-flex h-12 w-12 items-center justify-center bg-secondary text-primary">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <span className="text-xs font-semibold tracking-[0.15em] text-muted-foreground">
+                      0{index + 1}
+                    </span>
+                  </div>
+                  <h3 className="mt-8 text-lg font-bold text-foreground">{service.title}</h3>
+                  <p className="mt-2 min-h-16 text-sm leading-relaxed text-muted-foreground">
+                    {service.description}
                   </p>
+                  <a
+                    href={COMPANY.whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-6 inline-flex items-center gap-2 text-xs font-bold tracking-wide text-secondary uppercase transition-colors group-hover:text-primary-hover"
+                  >
+                    Consultar pelo WhatsApp <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </a>
                 </article>
               </Reveal>
             );
           })}
         </div>
 
-        <Reveal className="mt-8 text-center">
+        <div className="mt-8 flex flex-col items-start justify-between gap-4 bg-secondary px-6 py-5 text-white sm:flex-row sm:items-center sm:px-8">
+          <p className="text-sm font-medium">
+            Precisa levar seu veículo? Consulte o atendimento da Müller.
+          </p>
           <a
             href={COMPANY.whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-brand px-7 py-3.5 text-sm uppercase sm:text-base"
+            className="btn-brand rounded-sm px-5 py-3 text-xs uppercase"
           >
-            <WhatsAppIcon className="h-5 w-5" />
-            CHAMAR NO WHATSAPP
+            <WhatsAppIcon className="h-4 w-4" />
+            Falar com a Müller
           </a>
-        </Reveal>
+        </div>
       </div>
     </section>
   );
