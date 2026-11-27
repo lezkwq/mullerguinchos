@@ -1,5 +1,7 @@
 const WHATSAPP_MESSAGE =
   "Olá! Encontrei a Guinchos Müller pelo site e gostaria de consultar um atendimento.";
+const GOOGLE_MAPS_URL =
+  "https://www.google.com/maps/search/?api=1&query=GUINCHOS+MUELLER&query_place_id=ChIJQUrod18b35QRtNRfstQvVCo&utm_source=chatgpt.com";
 
 export const COMPANY = {
   name: "Guinchos Müller",
@@ -12,10 +14,8 @@ export const COMPANY = {
   region: "Blumenau - SC",
   rating: "5,0",
   reviewCount: 3,
-  googleMapsDirectionsUrl:
-    "https://www.google.com/maps/search/?api=1&query=R.+Johann+Ohf%2C+3100%2C+Velha+Central%2C+Blumenau+-+SC%2C+89046-116",
-  googleReviewsUrl:
-    "https://www.google.com/maps/search/?api=1&query=Guinchos+M%C3%BCller%2C+R.+Johann+Ohf%2C+3100%2C+Blumenau+-+SC",
+  googleMapsDirectionsUrl: GOOGLE_MAPS_URL,
+  googleReviewsUrl: GOOGLE_MAPS_URL,
 } as const;
 
 export const NAV_ITEMS = [
