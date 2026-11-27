@@ -1,4 +1,4 @@
-import { Clock, MapPin, Navigation, Phone } from "lucide-react";
+import { Clock, Instagram, MapPin, Navigation, Phone } from "lucide-react";
 import { COMPANY } from "@/data/guinchos-muller";
 import { CompanyLogo } from "@/components/CompanyLogo";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
@@ -38,13 +38,13 @@ export function Footer() {
                 <WhatsAppIcon className="h-4 w-4" />
               </a>
               <a
-                href={COMPANY.googleMapsDirectionsUrl}
+                href={COMPANY.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Ver localização no Google Maps"
+                aria-label="Instagram da Guinchos Müller"
                 className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-primary/40 bg-surface-charcoal text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
               >
-                <MapPin className="h-4 w-4" aria-hidden="true" />
+                <Instagram className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
           </div>

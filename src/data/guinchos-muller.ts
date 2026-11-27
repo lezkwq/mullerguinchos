@@ -6,6 +6,7 @@ export const COMPANY = {
   phoneDisplay: "(47) 99648-2648",
   phoneHref: "tel:+5547996482648",
   whatsappHref: `https://wa.me/5547996482648?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`,
+  instagramUrl: "https://www.instagram.com/mullerguinchos/",
   address: "R. Johann Ohf, 3100 - Velha Central, Blumenau - SC, 89046-116",
   addressShort: "R. Johann Ohf, 3100 • Velha Central, Blumenau - SC • 89046-116",
   region: "Blumenau - SC",
