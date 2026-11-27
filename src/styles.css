@@ -231,7 +231,8 @@
 }
 
 .hero {
-  min-height: max(600px, calc(100svh - 4rem));
+  min-height: 100vh;
+  min-height: 100svh;
 }
 
 .hero-photo {
@@ -242,16 +243,21 @@
   background:
     linear-gradient(
       90deg,
-      oklch(0.16 0.035 255 / 0.92) 0%,
-      oklch(0.16 0.035 255 / 0.7) 48%,
+      oklch(0.16 0.035 255 / 0.88) 0%,
+      oklch(0.16 0.035 255 / 0.62) 45%,
       oklch(0.16 0.035 255 / 0.08) 100%
     ),
-    linear-gradient(0deg, oklch(0.16 0.035 255 / 0.55) 0%, transparent 58%);
+    linear-gradient(
+      180deg,
+      oklch(0.16 0.035 255 / 0.34) 0%,
+      transparent 42%,
+      oklch(0.16 0.035 255 / 0.68) 100%
+    );
 }
 
 .eyebrow {
   color: var(--primary-hover);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -276,7 +282,8 @@
 
 @media (max-width: 767px) {
   .hero {
-    min-height: max(620px, calc(100svh - 4rem));
+    min-height: max(680px, 100vh);
+    min-height: max(680px, 100svh);
   }
 
   .hero-photo {
@@ -285,11 +292,12 @@
 
   .hero-shade {
     background: linear-gradient(
-      0deg,
-      oklch(0.16 0.035 255 / 0.97) 0%,
-      oklch(0.16 0.035 255 / 0.84) 34%,
-      oklch(0.16 0.035 255 / 0.14) 83%,
-      oklch(0.16 0.035 255 / 0.08) 100%
+      180deg,
+      oklch(0.16 0.035 255 / 0.68) 0%,
+      oklch(0.16 0.035 255 / 0.36) 35%,
+      oklch(0.16 0.035 255 / 0.46) 58%,
+      oklch(0.16 0.035 255 / 0.84) 78%,
+      oklch(0.16 0.035 255 / 0.96) 100%
     );
   }
 }

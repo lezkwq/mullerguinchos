@@ -59,10 +59,6 @@ export const REVIEWS = [
     author: "Wermerson Samuel",
     text: "Muito bom trabalho.",
   },
-  {
-    author: "Eduardo Pacheco",
-    text: "",
-  },
 ] as const;
 
 export const FAQ_ITEMS = [

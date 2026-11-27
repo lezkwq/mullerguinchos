@@ -7,10 +7,10 @@ import { cn } from "@/lib/utils";
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
+    const onScroll = () => setVisible(window.scrollY > 64);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -18,11 +18,11 @@ export function Header() {
 
   return (
     <header
+      aria-hidden={!visible}
+      inert={!visible}
       className={cn(
-        "sticky top-0 z-50 w-full bg-surface-black transition-shadow duration-300",
-        scrolled
-          ? "border-b border-primary/25 shadow-lg shadow-surface-black/30"
-          : "border-b border-secondary-foreground/10",
+        "fixed inset-x-0 top-0 z-50 w-full border-b border-primary/20 bg-surface-black/95 shadow-lg shadow-surface-black/20 backdrop-blur-md transition-[transform,opacity] duration-300 ease-out",
+        visible ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-full opacity-0",
       )}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
