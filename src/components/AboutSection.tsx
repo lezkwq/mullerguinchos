@@ -1,44 +1,74 @@
-import { ArrowUpRight, MapPin } from "lucide-react";
+import { Star } from "lucide-react";
 import { COMPANY } from "@/data/guinchos-muller";
 import { Reveal } from "@/components/Reveal";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 
 export function AboutSection() {
   return (
-    <section
-      id="sobre"
-      className="about-section overflow-hidden bg-secondary py-16 text-white sm:py-20 lg:py-24"
-    >
-      <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 md:grid-cols-12 md:items-center lg:gap-16 lg:px-12">
-        <Reveal className="md:col-span-7">
-          <p className="eyebrow eyebrow-light">A empresa</p>
-          <h2 className="mt-4 max-w-3xl text-3xl leading-tight font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
-            Transporte de veículos com atendimento direto em Blumenau.
+    <section id="sobre" className="bg-background py-16 sm:py-20 lg:py-24">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <Reveal className="text-center">
+          <h2 className="text-2xl font-extrabold tracking-tight text-foreground uppercase sm:text-3xl lg:text-4xl">
+            SOBRE A MÜLLER
           </h2>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg">
-            A Guinchos Müller trabalha com serviço de guincho e transporte de veículos. Cada pedido
-            é conversado com a equipe, que confirma as informações e a disponibilidade para o
-            trajeto solicitado.
-          </p>
+          <div className="mx-auto mt-3.5 h-1 w-14 bg-primary" aria-hidden="true" />
         </Reveal>
 
-        <Reveal delayMs={100} className="md:col-span-5">
-          <div className="about-location border-l-2 border-primary pl-6 sm:pl-8">
-            <p className="text-xs font-bold tracking-[0.18em] text-primary uppercase">Base em</p>
-            <p className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
-              Blumenau<span className="text-primary">, SC</span>
+        <div className="mx-auto mt-10 max-w-3xl">
+          <Reveal className="space-y-4 text-center text-sm leading-relaxed text-muted-foreground sm:text-base">
+            <p className="font-medium text-foreground">
+              A Guinchos Müller oferece serviços de guincho e transporte de veículos em Blumenau -
+              SC. Para consultar o atendimento, fale com a equipe e conte o que você precisa.
             </p>
-            <div className="mt-6 flex items-start gap-3">
-              <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
-              <p className="text-sm leading-relaxed text-white/75">{COMPANY.address}</p>
-            </div>
+            <p>
+              Informe onde o veículo está, o destino e os detalhes do transporte para que a equipe
+              possa orientar você.
+            </p>
+            <p>
+              A empresa está localizada no bairro Velha Central. A disponibilidade e as condições do
+              serviço podem ser confirmadas diretamente com a Müller.
+            </p>
+            <p>
+              A avaliação média no Google é de {COMPANY.rating} estrelas, com {COMPANY.reviewCount}
+              avaliações.
+            </p>
+          </Reveal>
+          <Reveal delayMs={100} className="mt-7 text-center">
             <a
-              href={COMPANY.googleMapsDirectionsUrl}
+              href={COMPANY.whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-flex min-h-11 items-center gap-2 border border-white/30 px-4 py-2 text-xs font-bold tracking-wide text-white uppercase transition-colors hover:border-primary hover:text-primary"
+              className="btn-brand px-7 py-3 text-sm uppercase"
             >
-              Abrir localização <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              <WhatsAppIcon className="h-5 w-5" />
+              FALAR COM A MÜLLER
             </a>
+          </Reveal>
+        </div>
+
+        {/* Section 5: Trust Indicators (split yellow / dark charcoal block matching reference) */}
+        <Reveal delayMs={150} className="mt-14">
+          <div className="grid grid-cols-1 overflow-hidden rounded-lg shadow-md sm:grid-cols-2">
+            <div className="flex flex-col items-center justify-center bg-primary px-6 py-9 text-center text-primary-foreground sm:py-10">
+              <span className="text-4xl font-extrabold tracking-tight sm:text-5xl">GUINCHO</span>
+              <span className="mt-2 text-xs font-semibold tracking-wider uppercase sm:text-sm">
+                Consulte o atendimento para o seu veículo
+              </span>
+            </div>
+
+            <div className="flex flex-col items-center justify-center bg-surface-charcoal px-6 py-9 text-center text-secondary-foreground sm:py-10">
+              <div className="mb-2 flex items-center gap-1" aria-hidden="true">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} className="h-4 w-4 fill-primary text-primary" />
+                ))}
+              </div>
+              <span className="text-4xl font-extrabold tracking-tight sm:text-5xl">
+                {COMPANY.rating} ESTRELAS
+              </span>
+              <span className="mt-2 text-xs font-medium text-secondary-foreground/85 sm:text-sm">
+                Nota no Google • {COMPANY.reviewCount} avaliações
+              </span>
+            </div>
           </div>
         </Reveal>
       </div>

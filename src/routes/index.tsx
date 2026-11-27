@@ -1,22 +1,22 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Header } from "@/components/Header";
 import { HeroSection } from "@/components/HeroSection";
-import { ServicesSection } from "@/components/ServicesSection";
 import { AboutSection } from "@/components/AboutSection";
+import { ServicesSection } from "@/components/ServicesSection";
 import { CtaBannerSection } from "@/components/CtaBannerSection";
 import { ReviewsSection } from "@/components/ReviewsSection";
 import { FaqSection } from "@/components/FaqSection";
 import { Footer } from "@/components/Footer";
 import { FloatingContactBar } from "@/components/FloatingContactBar";
 import { COMPANY } from "@/data/guinchos-muller";
-import heroImage from "@/assets/muller-hero-desktop.jpg";
 
 const LOCAL_BUSINESS_SCHEMA = {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
+  "@type": "AutomotiveBusiness",
   name: COMPANY.name,
-  description: "Serviço de guincho e transporte de veículos em Blumenau - SC.",
+  description: "Serviços de guincho e transporte de veículos em Blumenau - SC.",
   telephone: "+55-47-99648-2648",
+  areaServed: COMPANY.region,
   address: {
     "@type": "PostalAddress",
     streetAddress: "R. Johann Ohf, 3100 - Velha Central",
@@ -25,27 +25,32 @@ const LOCAL_BUSINESS_SCHEMA = {
     postalCode: "89046-116",
     addressCountry: "BR",
   },
+  aggregateRating: {
+    "@type": "AggregateRating",
+    ratingValue: "5.0",
+    reviewCount: String(COMPANY.reviewCount),
+  },
 };
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Guinchos Müller | Guincho e Transporte de Veículos em Blumenau" },
+      { title: "Guinchos Müller | Guincho e Transporte em Blumenau SC" },
       {
         name: "description",
         content:
-          "Guinchos Müller em Blumenau - SC. Serviço de guincho e transporte de veículos. Entre em contato pelo WhatsApp e consulte o atendimento.",
+          "Serviços de guincho e transporte de veículos em Blumenau - SC. Consulte a equipe Müller pelo WhatsApp (47) 99648-2648.",
       },
-      { property: "og:title", content: "Guinchos Müller | Blumenau - SC" },
+      {
+        property: "og:title",
+        content: "Guinchos Müller | Guincho e Transporte em Blumenau SC",
+      },
       {
         property: "og:description",
-        content:
-          "Serviço de guincho e transporte de veículos em Blumenau. Consulte o atendimento com a Müller.",
+        content: "Serviços de guincho e transporte de veículos em Blumenau - SC.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: heroImage },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: heroImage },
     ],
   }),
   component: Index,
@@ -61,8 +66,8 @@ function Index() {
       <Header />
       <main>
         <HeroSection />
-        <ServicesSection />
         <AboutSection />
+        <ServicesSection />
         <CtaBannerSection />
         <ReviewsSection />
         <FaqSection />

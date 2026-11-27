@@ -1,16 +1,16 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { COMPANY, NAV_ITEMS } from "@/data/guinchos-muller";
-import { GuinchosMullerLogo } from "@/components/GuinchosMullerLogo";
+import { CompanyLogo } from "@/components/CompanyLogo";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { cn } from "@/lib/utils";
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [visible, setVisible] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > 64);
+    const onScroll = () => setScrolled(window.scrollY > 16);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -18,11 +18,11 @@ export function Header() {
 
   return (
     <header
-      aria-hidden={!visible}
-      inert={!visible}
       className={cn(
-        "fixed inset-x-0 top-0 z-50 w-full border-b border-primary/20 bg-surface-black/95 shadow-lg shadow-surface-black/20 backdrop-blur-md transition-[transform,opacity] duration-300 ease-out",
-        visible ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-full opacity-0",
+        "sticky top-0 z-50 w-full bg-surface-black transition-shadow duration-300",
+        scrolled
+          ? "border-b border-primary/25 shadow-lg shadow-surface-black/30"
+          : "border-b border-secondary-foreground/10",
       )}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
@@ -31,7 +31,7 @@ export function Header() {
           aria-label="Guinchos Müller - Ir para o início"
           className="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
         >
-          <GuinchosMullerLogo size="sm" />
+          <CompanyLogo size="sm" />
         </a>
 
         <nav aria-label="Navegação principal" className="hidden items-center gap-7 md:flex">

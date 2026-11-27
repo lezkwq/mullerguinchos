@@ -75,24 +75,26 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
+    // Replace these placeholders with the app's name and description when first building the app.
+    // Each content route, / included, must still set its own head(). Never add og:image or
+    // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Guinchos Müller | Guincho e Transporte de Veículos em Blumenau" },
+      { title: "Guinchos Müller | Guincho e Transporte em Blumenau SC" },
       {
         name: "description",
         content:
-          "Guinchos Müller em Blumenau - SC. Serviço de guincho e transporte de veículos. Consulte o atendimento pelo WhatsApp.",
+          "Serviços de guincho e transporte de veículos em Blumenau - SC. Consulte a equipe Müller pelo WhatsApp (47) 99648-2648.",
       },
       { name: "author", content: "Guinchos Müller" },
       {
         property: "og:title",
-        content: "Guinchos Müller | Blumenau - SC",
+        content: "Guinchos Müller | Guincho e Transporte em Blumenau SC",
       },
       {
         property: "og:description",
-        content:
-          "Serviço de guincho e transporte de veículos em Blumenau. Consulte o atendimento com a Müller.",
+        content: "Serviços de guincho e transporte de veículos em Blumenau - SC.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
